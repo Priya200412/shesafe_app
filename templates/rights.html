@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Know Your Rights - SheSafe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: #00796b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .content h2 {
+            color: #00796b;
+            margin-bottom: 15px;
+        }
+
+        .rights-list,
+        .helplines-list {
+            list-style: disc;
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        .helplines {
+            margin-top: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background-color: #b2dfdb;
+            color: #004d40;
+        }
+
+        .footer-space {
+            height: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="{{ url_for('welcome') }}" class="back-button">← Back</a>
+        <h1>SheSafe - Know Your Rights</h1>
+    </div>
+
+    <div class="content">
+        <h2>✊ Women’s Rights in India</h2>
+        <ul class="rights-list">
+            <li><strong>Right to File an FIR:</strong> You can register a complaint at any police station (Zero FIR).</li>
+            <li><strong>Right to Protection from Domestic Violence:</strong> Under the Protection of Women from Domestic Violence Act, 2005.</li>
+            <li><strong>Right to Privacy:</strong> You can file complaints in private, especially in cases of sexual violence.</li>
+            <li><strong>Right to Free Legal Aid:</strong> Women are entitled to free legal services from the Legal Services Authority.</li>
+            <li><strong>Right Against Workplace Harassment:</strong> POSH Act 2013 ensures safety at the workplace.</li>
+            <li><strong>Right to Equal Pay:</strong> Men and women doing the same work must receive equal pay.</li>
+            <li><strong>Right Against Stalking:</strong> Stalking and online harassment are punishable under IPC Section 354D.</li>
+            <li><strong>Right to Maternity Benefits:</strong> Protected under the Maternity Benefit Act, 1961 (Amended 2017).</li>
+        </ul>
+
+        <div class="helplines">
+            <h2>📞 Emergency Helpline Numbers</h2>
+            <table>
+                <tr><th>Service</th><th>Number</th></tr>
+                <tr><td>Women Helpline (National)</td><td>1091</td></tr>
+                <tr><td>Emergency Police</td><td>100</td></tr>
+                <tr><td>All-India Women’s Helpline</td><td>181</td></tr>
+                <tr><td>Child Helpline</td><td>1098</td></tr>
+                <tr><td>Ambulance</td><td>108</td></tr>
+                <tr><td>Cyber Crime Help</td><td>1930</td></tr>
+                <tr><td>Senior Citizen Helpline</td><td>14567</td></tr>
+                <tr><td>Railway Police Helpline</td><td>139</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer-space"></div>
+
+</body>
+</html>

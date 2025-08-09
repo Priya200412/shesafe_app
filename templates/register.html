@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - SheSafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(to right, #e0f7fa, #b2ebf2);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #00796b;
+            padding: 15px 40px;
+            color: white;
+        }
+
+        .top-bar h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .top-bar a {
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px 20px;
+            background-color: #b2dfdb;
+            color: #004d40;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .top-bar a:hover {
+            background-color: #e0f2f1;
+            color: #00332c;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px 35px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            width: 480px;
+            box-sizing: border-box;
+            margin: auto;
+            margin-top: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #004d40;
+            margin-bottom: 24px;
+            font-size: 26px;
+        }
+
+        form input[type="text"],
+        form input[type="password"],
+        form input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #80cbc4;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        label {
+            font-weight: 500;
+            color: #004d40;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input[type="submit"] {
+            background-color: #004d40;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #00332c;
+        }
+
+        .flashes {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+            color: red;
+            font-size: 14px;
+        }
+
+        .flashes li {
+            margin-bottom: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <h1>SheSafe App</h1>
+        <a href="{{ url_for('welcome') }}">Home</a>
+    </div>
+
+    <div class="container">
+        <h2>Register</h2>
+        <form method="post" onsubmit="return validateForm()">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="text" id="phone" name="phone" placeholder="Phone Number" required>
+
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <input type="password" id="confirm" name="confirm" placeholder="Re-enter Password" required>
+
+            <div id="phone-error" class="error"></div>
+            <div id="password-error" class="error"></div>
+
+            <label>Enter Emergency Contacts (at least one):</label>
+            <input type="text" name="contacts" placeholder="Contact 1" required>
+            <input type="text" name="contacts" placeholder="Contact 2">
+            <input type="text" name="contacts" placeholder="Contact 3">
+
+            <input type="submit" value="Register">
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flashes">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    <script>
+        function validateForm() {
+            const password = document.getElementById("password").value;
+            const confirm = document.getElementById("confirm").value;
+            const phone = document.getElementById("phone").value;
+            const phoneError = document.getElementById("phone-error");
+            const passwordError = document.getElementById("password-error");
+
+            let valid = true;
+            phoneError.textContent = "";
+            passwordError.textContent = "";
+
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(phone)) {
+                phoneError.textContent = "Invalid phone number. Must be exactly 10 digits.";
+                valid = false;
+            }
+
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+            if (!passwordRegex.test(password)) {
+                passwordError.textContent = "Password must be at least 8 characters, include uppercase, lowercase, number, and special character.";
+                valid = false;
+            }
+
+            if (password !== confirm) {
+                passwordError.textContent = "Passwords do not match.";
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script>
+
+</body>
+</html>

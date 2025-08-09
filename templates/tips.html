@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Safety Tips - SheSafe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: #00796b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .quiz-section {
+            max-width: 700px;
+            margin: 30px auto;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .quiz-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00796b;
+        }
+
+        .question {
+            margin: 20px 0;
+        }
+
+        .question label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .question input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .submit-btn {
+            background-color: #00796b;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+
+        .content {
+            max-width: 700px;
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .content h2 {
+            color: #00796b;
+            margin-bottom: 15px;
+        }
+
+        .tips-list {
+            list-style: disc;
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="{{ url_for('welcome') }}" class="back-button">← Back</a>
+        <h1>SheSafe - Safety Tips</h1>
+    </div>
+
+    <!-- Safety Quiz Section -->
+    <div class="quiz-section">
+        <h2>🧠 Safety Awareness Quiz</h2>
+
+        <form id="safetyQuiz">
+            <div class="question">
+                <label>1. What should you do if you suspect someone is following you?</label>
+                <input type="radio" name="q1" value="a"> Ignore and keep walking<br>
+                <input type="radio" name="q1" value="b"> Call a friend and head to a public place<br>
+                <input type="radio" name="q1" value="c"> Go home immediately<br>
+            </div>
+
+            <div class="question">
+                <label>2. What’s the ideal number of emergency contacts to save?</label>
+                <input type="radio" name="q2" value="a"> One<br>
+                <input type="radio" name="q2" value="b"> Three or more<br>
+                <input type="radio" name="q2" value="c"> None<br>
+            </div>
+
+            <div class="question">
+                <label>3. Which item is best to carry for self-defense?</label>
+                <input type="radio" name="q3" value="a"> Mobile charger<br>
+                <input type="radio" name="q3" value="b"> Pepper spray<br>
+                <input type="radio" name="q3" value="c"> Sunglasses<br>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="checkQuiz()">Submit Quiz</button>
+        </form>
+
+        <div class="result" id="resultBox"></div>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="content">
+        <h2>🌟 Important Safety Tips</h2>
+        <ul class="tips-list">
+            <li>Always share your live location with a trusted contact when traveling alone.</li>
+            <li>Keep emergency numbers on speed dial.</li>
+            <li>Avoid isolated areas at night, especially if you're alone.</li>
+            <li>Trust your instincts—if a situation feels unsafe, remove yourself.</li>
+            <li>Carry pepper spray or safety tools if allowed in your area.</li>
+            <li>Be cautious when sharing personal information online or with strangers.</li>
+            <li>Use safety apps like SheSafe to alert your contacts in case of emergencies.</li>
+        </ul>
+    </div>
+
+    <script>
+        function checkQuiz() {
+            const answers = {
+                q1: "b",
+                q2: "b",
+                q3: "b"
+            };
+            let score = 0;
+            let total = Object.keys(answers).length;
+
+            for (let q in answers) {
+                let selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected && selected.value === answers[q]) {
+                    score++;
+                }
+            }
+
+            document.getElementById("resultBox").innerHTML =
+                `You scored ${score} out of ${total}. ${
+                    score === total ? "Great job! 🏆" : "Stay aware, stay safe! 💡"
+                }`;
+        }
+    </script>
+
+</body>
+</html>
